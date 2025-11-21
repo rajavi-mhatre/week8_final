@@ -81,3 +81,6 @@ app.delete('/collection/:collectionName/:id', (req, res, next) => {
         }
     )
 })
+
+const port = process.env.PORT ||3000
+app.listen(port)
