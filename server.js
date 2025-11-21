@@ -16,7 +16,7 @@ let db;
 
 MongoClient.connect('mongodb+srv://rajavi:Zehfu468@cluster0.q2w1i.mongodb.net')
 .then(client => {
-    db = client.db('Webstore');
+    db = client.db('AfterSchoolApp');
     app.listen(3000, () => {
         console.log('Server running on port 3000');
     });
