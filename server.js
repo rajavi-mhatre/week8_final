@@ -1,7 +1,7 @@
 const express = require('express')
 const app = express()
 app.use(express.json())
-app.set('port', 3000)
+// app.set('port', 3000)
 
 app.use((req,res,next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -85,5 +85,5 @@ app.delete('/collection/:collectionName/:id', (req, res, next) => {
     )
 })
 
-// const port = process.env.PORT ||3000
-// app.listen(port)
+const port = process.env.PORT || 3000
+app.listen(port)
