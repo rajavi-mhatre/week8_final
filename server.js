@@ -1,7 +1,7 @@
 const express = require('express')
 const app = express()
 app.use(express.json())
-app.set('port', 3000)
+// app.set('port', 3000)
 
 app.use((req,res,next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -17,8 +17,7 @@ let db;
 MongoClient.connect('mongodb+srv://rajavi:Zehfu468@cluster0.q2w1i.mongodb.net')
 .then(client => {
     db = client.db('AfterSchoolApp');
-    const port = process.env.PORT ||3000
-    app.listen(port)
+    
 
     // app.listen(3000, () => {
     //     console.log('Server running on port 3000');
@@ -87,3 +86,6 @@ app.delete('/collection/:collectionName/:id', (req, res, next) => {
 
 // const port = process.env.PORT ||3000
 // app.listen(port)
+
+const port = process.env.PORT ||3000
+    app.listen(port)
