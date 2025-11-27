@@ -22,7 +22,7 @@ MongoClient.connect('mongodb+srv://rajavi:Zehfu468@cluster0.q2w1i.mongodb.net')
 const path = require("path");
 const fs = require("fs");
 app.use(function(req,res,next){
-    const filePath = path.join(__dirname, "static_images", req.url);
+    const filePath = path.join(__dirname, req.url);
     fs.stat(filePath, function(err, fileInfo){
         if(err){
             next();
