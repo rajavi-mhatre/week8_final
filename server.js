@@ -17,12 +17,21 @@ let db;
 MongoClient.connect('mongodb+srv://rajavi:Zehfu468@cluster0.q2w1i.mongodb.net')
 .then(client => {
     db = client.db('AfterSchoolApp');
-    
-
-    // app.listen(3000, () => {
-    //     console.log('Server running on port 3000');
-    // });
 })
+
+const path = require("path");
+const fs = require("fs");
+app.use(function(req,res,next){
+    const filePath = path.join(__dirname, "static_images", req.url);
+    fs.stat(filePath, function(err, fileInfo){
+        if(err){
+            next();
+            return;
+        }
+        if (fileInfo.isFile()) res.sendFile(filePath);
+        else next();
+    });
+});
 
 app.get('/', (req, res) => {
     res.send('Select a collection, e.g., /collection/messages')
@@ -48,20 +57,19 @@ app.post('/collection/:collectionName', (req, res, next) => {
 })
 
 const ObjectID = require('mongodb').ObjectID;
-    app.get('/collection/:collectionName/:id'
-    , (req, res, next) => {
+    app.get('/collection/:collectionName/:id', (req, res, next) => {
     req.collection.findOne({ _id: new ObjectID(req.params.id) }, (e, result) => {
     if (e) return next(e)
     res.send(result)
     })
     })
 
-app.get('/collection/:collectionName/:id', (req, res, next) => {
-    req.collection.findOne({ _id: new ObjectID(req.params.id) }, (e, result) => {
-        if (e) return next(e)
-        res.send(result)
-    })
-})
+// app.get('/collection/:collectionName/:id', (req, res, next) => {
+//     req.collection.findOne({ _id: new ObjectID(req.params.id) }, (e, result) => {
+//         if (e) return next(e)
+//         res.send(result)
+//     })
+// })
 
 app.put('/collection/:collectionName/:id', (req, res, next) => {
     req.collection.update(
@@ -86,6 +94,17 @@ app.delete('/collection/:collectionName/:id', (req, res, next) => {
 
 // const port = process.env.PORT ||3000
 // app.listen(port)
+
+app.use(function(req, res, next){
+    console.log("Request IP: " + req.url);
+    console.log("Request date: " + new Date());
+    next();
+});
+
+app.use(function(req,res){
+    res.status(404);
+    res.send("File not found!");
+});
 
 const port = process.env.PORT ||3000
     app.listen(port)
