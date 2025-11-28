@@ -5,11 +5,17 @@ app.use(express.json())
 const MongoClient = require('mongodb').MongoClient;
 let db;
 
+
 MongoClient.connect('mongodb+srv://rajavi:Zehfu468@cluster0.q2w1i.mongodb.net')
 .then(client => {
     db = client.db('AfterSchoolApp');
 })
 
+if (req.method === 'OPTIONS') {
+    res.sendStatus(200);
+} else {
+    next();
+}
 
 app.use((req,res,next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
