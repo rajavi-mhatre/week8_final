@@ -8,13 +8,8 @@ app.use((req,res,next) => {
     res.setHeader("Access-Control-Allow-Credentials", "true");
     res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,OPTIONS,POST,PUT,DELETE");
     res.setHeader("Access-Control-Allow-Headers", "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers");
-    
-    if (req.method === 'OPTIONS') {
-        return res.sendStatus(200);
-    }
     next();
 })
-
 
 const MongoClient = require('mongodb').MongoClient;
 let db;
@@ -69,12 +64,7 @@ const ObjectID = require('mongodb').ObjectID;
     })
     })
 
-// app.get('/collection/:collectionName/:id', (req, res, next) => {
-//     req.collection.findOne({ _id: new ObjectID(req.params.id) }, (e, result) => {
-//         if (e) return next(e)
-//         res.send(result)
-//     })
-// })
+
 
 app.put('/collection/:collectionName/:id', (req, res, next) => {
     req.collection.update(
@@ -97,8 +87,7 @@ app.delete('/collection/:collectionName/:id', (req, res, next) => {
     )
 })
 
-// const port = process.env.PORT ||3000
-// app.listen(port)
+
 
 app.use(function(req, res, next){
     console.log("Request IP: " + req.url);
