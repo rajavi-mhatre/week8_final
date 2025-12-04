@@ -1,28 +1,28 @@
 const express = require('express')
 const app = express()
-
-app.options('*', (req,res) => {
-    res.setHeader('Access-Control-Allow-Origin', "*");
+app.use((req,res,next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader("Access-Control-Allow-Credentials", "true");
     res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,OPTIONS,POST,PUT,DELETE");
     res.setHeader("Access-Control-Allow-Headers", "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers");
-    res.sendStatus(200);
+    if (req.method==='OPTIONS'){
+        return res.sendStatus(200);
+    } 
+    next();
 })
 
 app.use(express.json())
-
 const MongoClient = require('mongodb').MongoClient;
 let db;
 
 MongoClient.connect('mongodb+srv://rajavi:Zehfu468@cluster0.q2w1i.mongodb.net')
-    .then(client => {
-        db = client.db('AfterSchoolApp');
-    })
+.then(client => {
+    db = client.db('AfterSchoolApp');
+})
 
 const path = require("path");
 const fs = require("fs");
-
-app.use(function(req, res, next){
+app.use(function(req,res,next){
     const filePath = path.join(__dirname, req.url);
     fs.stat(filePath, function(err, fileInfo){
         if(err){
@@ -58,13 +58,14 @@ app.post('/collection/:collectionName', (req, res, next) => {
 })
 
 const ObjectID = require('mongodb').ObjectID;
-
-app.get('/collection/:collectionName/:id', (req, res, next) => {
+    app.get('/collection/:collectionName/:id', (req, res, next) => {
     req.collection.findOne({ _id: new ObjectID(req.params.id) }, (e, result) => {
-        if (e) return next(e)
-        res.send(result)
+    if (e) return next(e)
+    res.send(result)
     })
-})
+    })
+
+
 
 app.put('/collection/:collectionName/:id', (req, res, next) => {
     req.collection.update(
@@ -80,13 +81,14 @@ app.put('/collection/:collectionName/:id', (req, res, next) => {
 
 app.delete('/collection/:collectionName/:id', (req, res, next) => {
     req.collection.deleteOne(
-        { _id: ObjectID(req.params.id) },
-        (e, result) => {
+        { _id: ObjectID(req.params.id) }, (e, result) => {
             if (e) return next(e)
             res.send((result.result.n === 1) ? {msg: 'success'} : {msg: 'error'})
         }
     )
 })
+
+
 
 app.use(function(req, res, next){
     console.log("Request IP: " + req.url);
@@ -94,10 +96,10 @@ app.use(function(req, res, next){
     next();
 });
 
-app.use(function(req, res){
+app.use(function(req,res){
     res.status(404);
     res.send("File not found!");
 });
 
-const port = process.env.PORT || 3000
-app.listen(port)
+const port = process.env.PORT ||3000
+    app.listen(port)
