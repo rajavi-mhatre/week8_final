@@ -3,12 +3,11 @@ const app = express()
 app.use((req,res,next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     // res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
-    res.setHeader("Access-Control-Allow-Credentials", "false");
+    res.setHeader("Access-Control-Allow-Credentials", "true");
     res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,OPTIONS,POST,PUT,DELETE");
     res.setHeader("Access-Control-Allow-Headers", "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers");
     next();
-
-});
+})
 
 app.use(express.json())
 const MongoClient = require('mongodb').MongoClient;
@@ -17,7 +16,7 @@ let db;
 MongoClient.connect('mongodb+srv://rajavi:Zehfu468@cluster0.q2w1i.mongodb.net')
 .then(client => {
     db = client.db('AfterSchoolApp');
-});
+})
 
 const path = require("path");
 const fs = require("fs");
@@ -35,7 +34,7 @@ app.use(function(req,res,next){
 
 app.get('/', (req, res) => {
     res.send('Select a collection, e.g., /collection/messages')
-});
+})
 
 app.param('collectionName', (req, res, next, collectionName) => {
     req.collection = db.collection(collectionName);
@@ -47,14 +46,14 @@ app.get('/collection/:collectionName', (req, res, next) => {
         if (e) return next(e)
         res.send(results)
     })
-});
+})
 
 app.post('/collection/:collectionName', (req, res, next) => {
     req.collection.insert(req.body, (e, results) => {
         if (e) return next(e)
         res.send(results.ops)
     })
-});
+})
 
 const ObjectID = require('mongodb').ObjectID;
     app.get('/collection/:collectionName/:id', (req, res, next) => {
@@ -62,7 +61,7 @@ const ObjectID = require('mongodb').ObjectID;
     if (e) return next(e)
     res.send(result)
     })
-});
+    })
 
 
 
