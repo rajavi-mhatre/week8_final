@@ -18,6 +18,14 @@ app.use((req,res,next) => {
 
 app.use(express.json())
 
+// logger middleware
+app.use(function(req, res, next){
+    console.log("Request IP: " + req.url);
+    console.log("Request date: " + new Date());
+    next();
+});
+
+
 // Connecting to MongoDB
 const MongoClient = require('mongodb').MongoClient;
 let db;
@@ -55,13 +63,6 @@ app.param('collectionName', (req, res, next, collectionName) => {
     req.collection = db.collection(collectionName);
     return next();
 });
-
-// app.get('/collection/:collectionName', (req, res, next) => {
-//     req.collection.find({}).toArray((e, results) => {
-//         if (e) return next(e)
-//         res.send(results)
-//     })
-// })
 
 // Backend search functionality
 app.get('/collection/:collectionName', (req, res, next) => {
@@ -123,13 +124,6 @@ app.delete('/collection/:collectionName/:id', (req, res, next) => {
     )
 })
 
-
-// logger middleware
-app.use(function(req, res, next){
-    console.log("Request IP: " + req.url);
-    console.log("Request date: " + new Date());
-    next();
-});
 
 //404 error
 app.use(function(req,res){
